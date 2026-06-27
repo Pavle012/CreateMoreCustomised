@@ -16,7 +16,12 @@
   // Items here will be unusable completely
   //    Example: minecraft:diamond
   "blacklisted_items": [
-    "incubation:fried_egg"
+    "incubation:fried_egg",
+    "!^railways:track(?!_monorail).*",
+    "!create_vibrant_vaults:.*_stock_link",
+    "!create_vibrant_vaults:.*_packager",
+    "tungsten_mod:tungsten_slop",
+    "tungsten_mod:tungsten_jerky"
   ],
   // -----------------------------------------------------------
   // Removes an item if it contains certain nbt tag. If the whole entry (or expression) is present, the item gets removed.
@@ -51,5 +56,5 @@
   //  
   // [!] Enabling this will disable all regular expressions
   // [!] Does not apply to NBT, only item blacklist / interaction / attack
-  "use_hashmap_optimizations": true
+  "use_hashmap_optimizations": false
 }
