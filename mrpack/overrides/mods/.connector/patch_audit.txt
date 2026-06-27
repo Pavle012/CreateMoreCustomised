@@ -1,7 +1,17 @@
 ==== Connector Mixin Patch Audit Summary ====
-Successful: 0
+Successful: 2
 Partial: 0
 Failed: 0
-Success rate: NaN%        Accuracy: NaN%
+Success rate: 100.00%        Accuracy: 100.00%
 =============================================
+
+Mixin method us/kenny/mixin/KeyMappingMixin onClick(Lcom/mojang/blaze3d/platform/InputConstants$Key;Lorg/spongepowered/asm/mixin/injection/callback/CallbackInfo;)V
+  >> Using org.sinytra.adapter.patch.processor.PropertyProcessor
+     - Set property 'method' to: MethodQualifier[owner=null, name=click, desc=null]
+     - Set property 'at' to: AtData{value=FIELD, target=Lnet/minecraft/client/KeyMapping;clickCount:I}
+
+Mixin method us/kenny/mixin/KeyMappingMixin onSet(Lcom/mojang/blaze3d/platform/InputConstants$Key;ZLorg/spongepowered/asm/mixin/injection/callback/CallbackInfo;)V
+  >> Using org.sinytra.adapter.patch.processor.PropertyProcessor
+     - Set property 'method' to: MethodQualifier[owner=null, name=set, desc=null]
+     - Set property 'at' to: AtData{value=INVOKE, target=Lnet/minecraft/client/KeyMapping;setDown(Z)V}
 
