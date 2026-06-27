@@ -45,7 +45,7 @@ mod_parents = []
 	#Hides mod's badges
 	hide_badges = false
 	#Add id of the badge to hide it
-	hide_badge = []
+	hide_badge = [""]
 	#Hides mod's credits
 	hide_mod_credits = false
 	#Hides mod's config button

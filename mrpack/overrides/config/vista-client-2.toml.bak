@@ -23,7 +23,7 @@
 		draw_date = false
 		#How many times per second the television updates its live feed texture. Lowering this will improve performance but make the video less smooth, fractions work too
 		# Default: 10.0
-		# Range: 0.0 ~ 60.0
+		# Range: 1.0 ~ 60.0
 		update_fps = 10.0
 		#The minimum update fps for live feed. The mod will throttle update rate when fps are low so this serves at a lower limit
 		# Default: 4.0
@@ -43,8 +43,9 @@
 		resolution_scale = 8
 		#Enables rendering of debug information for televisions
 		render_debug = false
-		#Distant Horizons compatibility lod render quality
-		#Allowed Values: OFF, LOW, MED, HIGH
-		distant_horizons_LOD = "OFF"
 		#Attempts to disable iris shaders in the live feed view
 		iris_off_hack = true
+
+	[television.wip]
+		#enable wip features
+		enable_wip = false

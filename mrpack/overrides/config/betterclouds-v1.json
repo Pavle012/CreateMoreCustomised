@@ -7,7 +7,7 @@
 	"shuffle": false,
 	"yRange": 64.0,
 	"yOffset": 0.0,
-	"sparsity": 0.0,
+	"sparsity": 0.25,
 	"spacing": 5.25,
 	"sizeXZ": 16.0,
 	"sizeY": 8.0,

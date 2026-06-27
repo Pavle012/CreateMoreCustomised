@@ -1,10 +1,5 @@
 {
-  "custom_tags": {
-    "u:dough": [
-      "create:dough",
-      "farmersdelight:wheat_dough"
-    ]
-  },
+  "custom_tags": {},
   "tag_substitutions": {},
   "item_tag_inheritance_mode": "ALLOW",
   "item_tag_inheritance": {},
