@@ -17,7 +17,7 @@
   //    Example: minecraft:diamond
   "blacklisted_items": [
     "incubation:fried_egg",
-    "!^railways:track(?!_monorail).*",
+    "!railways:track_(hexcasting|twilightforest|blue_skies|biomesoplenty|create_dd|quark|tfc).*",
     "!create_vibrant_vaults:.*_stock_link",
     "!create_vibrant_vaults:.*_packager",
     "tungsten_mod:tungsten_slop",
