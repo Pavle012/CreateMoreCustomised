@@ -1,0 +1,80 @@
+name: Build mrpack
+
+on:
+  push:
+    branches:
+      - main          # <-- change to your actual working branch name if different
+    tags:
+      - "v*"           # e.g. v1.2.0
+  pull_request:
+    branches:
+      - main
+  workflow_dispatch: {}
+
+env:
+  # Must match extraction.subdir in your mirror config.yaml
+  MRPACK_SUBDIR: mrpack
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write   # needed to create the Release on tag pushes
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Validate modrinth.index.json
+        run: |
+          set -euo pipefail
+          INDEX="${MRPACK_SUBDIR}/modrinth.index.json"
+          if [ ! -f "$INDEX" ]; then
+            echo "ERROR: $INDEX not found" >&2
+            exit 1
+          fi
+          jq -e . "$INDEX" > /dev/null || { echo "ERROR: $INDEX is not valid JSON" >&2; exit 1; }
+          for field in formatVersion game versionId name dependencies; do
+            val=$(jq -r ".${field} // \"null\"" "$INDEX")
+            if [ "$val" = "null" ]; then
+              echo "ERROR: $INDEX is missing required field: $field" >&2
+              exit 1
+            fi
+          done
+          echo "OK: $(jq -r '.name' "$INDEX") $(jq -r '.versionId' "$INDEX")"
+
+      - name: Build .mrpack
+        run: |
+          set -euo pipefail
+          mkdir -p dist
+
+          INDEX="${MRPACK_SUBDIR}/modrinth.index.json"
+          RAW_NAME=$(jq -r '.name' "$INDEX")
+          RAW_VER=$(jq -r '.versionId' "$INDEX")
+          SAFE_NAME=$(echo "$RAW_NAME" | tr -c 'A-Za-z0-9._-' '-' | sed 's/-\+/-/g; s/^-//; s/-$//')
+          SAFE_VER=$(echo "$RAW_VER" | tr -c 'A-Za-z0-9._-' '-' | sed 's/-\+/-/g; s/^-//; s/-$//')
+          FILENAME="${SAFE_NAME}-${SAFE_VER}.mrpack"
+
+          # The mirror script already extracted the upstream .mrpack as-is into
+          # this subdir, so it has the exact .mrpack layout (index + overrides/)
+          # already - just re-zip its contents directly, nothing to exclude.
+          ( cd "$MRPACK_SUBDIR" && zip -X -r "${GITHUB_WORKSPACE}/dist/${FILENAME}" . )
+
+          echo "MRPACK_PATH=dist/${FILENAME}" >> "$GITHUB_ENV"
+          echo "Built dist/${FILENAME}"
+          unzip -l "dist/${FILENAME}"
+
+      - name: Upload build artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: mrpack
+          path: ${{ env.MRPACK_PATH }}
+          if-no-files-found: error
+          retention-days: 30
+
+      # Only runs when the push was a tag (vX.Y.Z) - creates/updates a GitHub
+      # Release and attaches the .mrpack as a downloadable asset.
+      - name: Create Release
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: ${{ env.MRPACK_PATH }}
+          generate_release_notes: true
